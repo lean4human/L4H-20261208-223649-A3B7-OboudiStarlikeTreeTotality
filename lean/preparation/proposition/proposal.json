@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $I(G,x)=\\sum_{r\\ge 0}s_r(G)x^r$, where $s_r(G)$ is the number of independent vertex sets of size $r$",
+      "id": "independence-polynomial",
+      "lean_fragment": "∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Oboudi writes $G\\succeq H$ when $I(G,x)\\le I(H,x)$ for every $x\\in[\\xi(G),0]$.",
+      "id": "weak-comparison",
+      "lean_fragment": "∃ ξ : ℝ, IsGreatest {x | (oboudiIndependencePolynomial G).eval x = 0} ξ ∧\n    ∀ x ∈ Set.Icc ξ 0,\n      (oboudiIndependencePolynomial G).eval x ≤ (oboudiIndependencePolynomial H).eval x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(a_1,\\ldots,a_k)$ be the tree obtained by joining a common center to one endpoint of each of $k$ disjoint paths on $a_1-1,\\ldots,a_k-1$ vertices, respectively.",
+      "id": "endpoint-arms",
+      "lean_fragment": "∃ label : Option (oboudiArmVertex a) ≃ Fin n,\n    G.degree (label none) = k ∧\n    (∀ u : oboudiArmVertex a, G.Adj (label none) (label (some u)) ↔ u.2.val = 0) ∧\n    ∀ u v : oboudiArmVertex a,\n      G.Adj (label (some u)) (label (some v)) ↔\n        u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both tuples have $k$ entries and are weakly decreasing, with each entry at least $2$. They satisfy $\\sum_{i=1}^k a_i=\\sum_{i=1}^k b_i=s$.",
+      "id": "fixed-family",
+      "lean_fragment": "exact ∀ (n k : ℕ) (a b : Fin k → ℕ) (G H : SimpleGraph (Fin n)),\n    Antitone a → Antitone b → (∀ i, 2 ≤ a i) → (∀ i, 2 ≤ b i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every pair $G=T(a_1,\\ldots,a_k)$ and $H=T(b_1,\\ldots,b_k)$ in this family comparable, that is, does $G\\succeq H$ or $H\\succeq G$ always hold?",
+      "id": "weak-totality",
+      "lean_fragment": "(oboudiGraphAtLeast G H ∨ oboudiGraphAtLeast H G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d37cb595b84b6e60beb90e4910b9a09db173c22e",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts comparability within each fixed-order, fixed-arm-count family. Two starlike trees of order fourteen and maximum degree four fail both weak comparisons.",
+      "credit": "Mohammad Reza Oboudi proposed the totality guess in arXiv:1303.3222v1, §6, p. 13. TrureTuring PR #41234 supplied the written and Lean-checked disproof.",
+      "motivation": "Oboudi’s weak order compares independence polynomials over greatest-root intervals. Theorem 14 covers majorization-comparable arm tuples. The totality guess extends to pairs whose prefix sums cross.",
+      "statement": "For a finite simple graph $G$, let $I(G,x)=\\sum_{r\\ge 0}s_r(G)x^r$, where $s_r(G)$ is the number of independent vertex sets of size $r$. Write $\\xi(G)$ for the greatest real root of $I(G,x)$. Oboudi writes $G\\succeq H$ when $I(G,x)\\le I(H,x)$ for every $x\\in[\\xi(G),0]$.\n\nLet $T(a_1,\\ldots,a_k)$ be the tree obtained by joining a common center to one endpoint of each of $k$ disjoint paths on $a_1-1,\\ldots,a_k-1$ vertices, respectively. Fix $k$ and a tuple sum $s$. Is every pair $G=T(a_1,\\ldots,a_k)$ and $H=T(b_1,\\ldots,b_k)$ in this family comparable, that is, does $G\\succeq H$ or $H\\succeq G$ always hold?",
+      "title": "Oboudi’s totality conjecture for starlike trees of fixed order and degree"
+    },
+    "zh": {
+      "contribution": "题面要求每个固定阶数和分支数的树族内两两可比。反例中的两棵星形树各有十四个顶点，最大度数都是四，两个弱比较方向均失败。",
+      "credit": "Mohammad Reza Oboudi 在 arXiv:1303.3222v1 第 6 节第 13 页提出此全序猜测。TrureTuring 的 PR #41234 给出了书面及 Lean 形式化否证。",
+      "motivation": "Oboudi 的弱序在最大实根所确定的区间上比较独立多项式。定理 14 覆盖分支元组满足主序关系的情形，全序猜想也涵盖分支前缀和交叉的情形。",
+      "statement": "对有限简单图 $G$，记 $I(G,x)=\\sum_{r\\ge 0}s_r(G)x^r$，其中 $s_r(G)$ 为大小为 $r$ 的独立顶点集个数。记 $\\xi(G)$ 为 $I(G,x)$ 的最大实根。若对每个 $x\\in[\\xi(G),0]$ 都有 $I(G,x)\\le I(H,x)$，则 Oboudi 记作 $G\\succeq H$。\n\n将同一个中心顶点分别连到 $k$ 条互不相交的路径各自的一个端点，所得树记作 $T(a_1,\\ldots,a_k)$，其中这些路径的顶点数依次为 $a_1-1,\\ldots,a_k-1$。固定 $k$ 和元组总和 $s$。这个族中任意两棵树 $G=T(a_1,\\ldots,a_k)$ 和 $H=T(b_1,\\ldots,b_k)$ 是否都可比，即总有 $G\\succeq H$ 或 $H\\succeq G$？",
+      "title": "Oboudi 的固定阶数与中心度数星形树全序猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-223649-A3B7-OboudiStarlikeTreeTotality",
+  "review_scope": {
+    "boundary_cases": "The center implies n ≥ 1. The zero-arm singleton and the one- and two-arm paths yield at most one isomorphism class at each order.",
+    "correspondence": {
+      "conclusion": "Each eligible pair admits at least one of the two weak comparisons. The source order uses independence-polynomial equivalence for antisymmetry.",
+      "correspondence": "The registry uses vertex order n = s − k + 1 with k fixed, equivalent to the original family index s. Both comparison directions preserve their own greatest-root endpoints and the orientation of the inequality.",
+      "definitions": "Sections 2 and 3 define the independence polynomial and weak comparison. Section 4 and Figure 3 specify the endpoint-arm tree construction.",
+      "hypotheses": "Both graphs are finite simple trees with endpoint arms given by nonincreasing length-k tuples with entries at least 2 and equal sum.",
+      "reviewer": "site-review-2qd2N9TEgnkIv0V8ClPBe1sH6NsbW5l1nkMtvWGYpss",
+      "scope": "Covers the full unnumbered weak-comparability guess. Conjecture 3 asks for a reversed strict lexicographic biconditional. Theorem 14 treats majorization-comparable tuples.",
+      "source_statement": "Unnumbered totality guess in Mohammad Reza Oboudi, arXiv:1303.3222v1, §6, printed p. 13."
+    },
+    "dependencies": "Mathlib supplies the target definitions. The exact negation uses the fixed TrureTuring result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "domains": "Natural number orders and arm sizes, finite simple trees, real polynomials and closed real intervals.",
+    "nonvacuity": "T(8,3,3,3) and T(5,5,5,2) are both eligible at n = 14 and k = 4. Their polynomial difference changes sign inside both comparison intervals.",
+    "preparer": "site-publication-d37cb595b84b6e60beb90e4910b9a09db173c22e",
+    "reviewer": "site-review-2qd2N9TEgnkIv0V8ClPBe1sH6NsbW5l1nkMtvWGYpss",
+    "source_sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884",
+    "target_digest": "16631e8e8e1a62d5d5472c9a6e909c4d398c7ca574aa4d08279903b0b22cacaa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "arXiv:1303.3222v1, §6, printed p. 13, unnumbered totality conjecture immediately before Conjecture 3.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi posed the fixed-family totality guess in v1 and proved comparability for majorization-comparable tuples in Theorem 14. TrureTuring's PR #41234 gave a written and Lean-checked refutation using two fourteen-vertex, degree-four starlike trees.",
+    "revision": "d37cb595b84b6e60beb90e4910b9a09db173c22e",
+    "sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884"
+  },
+  "source_digest": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884",
+  "sources": {
+    "README.md": {
+      "sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen Finset Polynomial SimpleGraph\nopen scoped Polynomial\n\n/-- The vertices of the arms after removing the center. Entry `a i` counts\nthe center as well, so arm `i` has `a i - 1` vertices. -/\nabbrev oboudiArmVertex {k : ℕ} (a : Fin k → ℕ) :=\n  Σ i : Fin k, Fin (a i - 1)\n\n/-- A single labelling identifies the center and all the paths in Oboudi's\n`T(a₁, …, aₖ)`. The center attaches to the initial endpoint of each path. -/\ndef oboudiHasEndpointArms {n k : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (a : Fin k → ℕ) : Prop :=\n  ∃ label : Option (oboudiArmVertex a) ≃ Fin n,\n    G.degree (label none) = k ∧\n    (∀ u : oboudiArmVertex a, G.Adj (label none) (label (some u)) ↔ u.2.val = 0) ∧\n    ∀ u v : oboudiArmVertex a,\n      G.Adj (label (some u)) (label (some v)) ↔\n        u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)\n\n/-- The coefficient of `X^r` counts the independent vertex sets of size `r`. -/\nnoncomputable def oboudiIndependencePolynomial {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ[X] :=\n  ∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r\n\n/-- Oboudi's weak comparison. The interval starts at the greatest real root\nof the first graph's independence polynomial. -/\ndef oboudiGraphAtLeast {n : ℕ} (G H : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=\n  ∃ ξ : ℝ, IsGreatest {x | (oboudiIndependencePolynomial G).eval x = 0} ξ ∧\n    ∀ x ∈ Set.Icc ξ 0,\n      (oboudiIndependencePolynomial G).eval x ≤ (oboudiIndependencePolynomial H).eval x\n\n/-- Oboudi's totality guess in arXiv:1303.3222v1, §6, p. 13. With `k` fixed,\nthe paper's common tuple sum is equivalent to the common vertex count `n`. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n k : ℕ) (a b : Fin k → ℕ) (G H : SimpleGraph (Fin n)),\n    Antitone a → Antitone b → (∀ i, 2 ≤ a i) → (∀ i, 2 ≤ b i) →\n    G.IsTree → H.IsTree → oboudiHasEndpointArms G a → oboudiHasEndpointArms H b →\n    (oboudiGraphAtLeast G H ∨ oboudiGraphAtLeast H G)\n",
+    "state": "preparing",
+    "target_digest": "16631e8e8e1a62d5d5472c9a6e909c4d398c7ca574aa4d08279903b0b22cacaa"
+  },
+  "target_id": "proposition"
+}
