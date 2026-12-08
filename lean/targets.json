@@ -24,6 +24,30 @@
           "value": "本题询问在最大实根所确定的区间内比较独立多项式，是否能使同一树族中的任意两棵树可比。问题涵盖前缀和交叉的分支元组，超出定理 14 处理的主序情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The center implies n ≥ 1. The zero-arm singleton and the one- and two-arm paths yield at most one isomorphism class at each order.",
+        "correspondence": {
+          "conclusion": "Each eligible pair admits at least one of the two weak comparisons. The source order uses independence-polynomial equivalence for antisymmetry.",
+          "correspondence": "The registry uses vertex order n = s − k + 1 with k fixed, equivalent to the original family index s. Both comparison directions preserve their own greatest-root endpoints and the orientation of the inequality.",
+          "definitions": "Sections 2 and 3 define the independence polynomial and weak comparison. Section 4 and Figure 3 specify the endpoint-arm tree construction.",
+          "hypotheses": "Both graphs are finite simple trees with endpoint arms given by nonincreasing length-k tuples with entries at least 2 and equal sum.",
+          "reviewer": "site-review-2qd2N9TEgnkIv0V8ClPBe1sH6NsbW5l1nkMtvWGYpss",
+          "scope": "Covers the full unnumbered weak-comparability guess. Conjecture 3 asks for a reversed strict lexicographic biconditional. Theorem 14 treats majorization-comparable tuples.",
+          "source_statement": "Unnumbered totality guess in Mohammad Reza Oboudi, arXiv:1303.3222v1, §6, printed p. 13."
+        },
+        "dependencies": "Mathlib supplies the target definitions. The exact negation uses the fixed TrureTuring result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "domains": "Natural number orders and arm sizes, finite simple trees, real polynomials and closed real intervals.",
+        "evidence": {
+          "audit_sha256": "691b68ef1c79d87fd7e1874352629a780d8327a0902150b1194d4917df47b7e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b5ece5a4f2e3ed2b2295cfcdb847de2f231615009e63008e015916f58b3a7f1"
+        },
+        "nonvacuity": "T(8,3,3,3) and T(5,5,5,2) are both eligible at n = 14 and k = 4. Their polynomial difference changes sign inside both comparison intervals.",
+        "preparer": "site-publication-d37cb595b84b6e60beb90e4910b9a09db173c22e",
+        "reviewer": "site-review-2qd2N9TEgnkIv0V8ClPBe1sH6NsbW5l1nkMtvWGYpss",
+        "source_sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884",
+        "target_digest": "16631e8e8e1a62d5d5472c9a6e909c4d398c7ca574aa4d08279903b0b22cacaa"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "d37cb595b84b6e60beb90e4910b9a09db173c22e",
         "sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16631e8e8e1a62d5d5472c9a6e909c4d398c7ca574aa4d08279903b0b22cacaa"
     }
   }

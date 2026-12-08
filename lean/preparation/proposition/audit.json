@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set gives the constant term 1. Terms of degree higher than n would be zero.",
+      "clause": "independence-polynomial",
+      "conclusion": "The finite polynomial has exactly the independence counts specified by the manuscript.",
+      "definitions": "Mathlib indepSetFinset r enumerates the independent r-subsets. Its cardinality gives the real coefficient of X^r.",
+      "dependencies": "Uses Mathlib finite sets, simple-graph independence and polynomial monomials.",
+      "hypotheses": "The graph is simple and its finite vertex labeling is fixed.",
+      "nonvacuity": "Each eligible tree has a center and thus a nonzero linear coefficient.",
+      "quantifiers": "For every finite simple graph on Fin n, sum over all possible independent-set sizes.",
+      "scope_and_credit": "Mohammad Reza Oboudi, arXiv:1303.3222v1, §2 and abstract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. At zero both polynomials are 1.",
+      "clause": "weak-comparison",
+      "conclusion": "G weakly dominates H when its polynomial is at most H’s on the interval starting at ξ(G). The converse comparison starts at ξ(H).",
+      "definitions": "IsGreatest imposes root membership and an upper bound on the full real zero set. Set.Icc includes both endpoints.",
+      "dependencies": "Uses ordered real numbers, polynomial evaluation and the independent-set counts.",
+      "hypotheses": "The graphs participating in the target are nonempty finite trees.",
+      "nonvacuity": "Oboudi’s Theorem 1 applies to every nonempty graph in the target. The greatest root is negative.",
+      "quantifiers": "The greatest real root of the first polynomial is chosen. The inequality holds at every point of the closed interval.",
+      "scope_and_credit": "Oboudi v1 §3, pp. 3–4. Theorem 3 states antisymmetry on independence-polynomial classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arm of parameter 2 gives a leaf. One or two arms give a path. Zero arms allow the singleton.",
+      "clause": "endpoint-arms",
+      "conclusion": "The labeling specifies precisely the center-to-endpoint edges and the consecutive edges within each path.",
+      "definitions": "Option adds the center to the disjoint union over i : Fin k of paths on Fin (a i − 1). The center attaches exactly at position zero.",
+      "dependencies": "Uses Fin, the finite disjoint sum of arm positions and Mathlib SimpleGraph adjacency and degree.",
+      "hypotheses": "Every arm entry is at least 2, so each arm contains a position zero. The enclosing target requires both graphs to be trees.",
+      "nonvacuity": "The tuples (8,3,3,3) and (5,5,5,2) are realized by endpoint-arm trees on Fin 14.",
+      "quantifiers": "For each eligible tree there is one labeling that checks all its vertices and pairs of vertices.",
+      "scope_and_credit": "Oboudi v1 §4, p. 6, Figure 3 on p. 7 and the explicit center edges in the proof of Theorem 9 on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty families have no eligible pair. At k = 0, 1 or 2 there is at most one tree up to isomorphism per fixed order, and comparability follows.",
+      "clause": "fixed-family",
+      "conclusion": "The vertex-order indexing gives exactly the same fixed families as the author’s tuple-sum indexing.",
+      "definitions": "Antitone gives the nonincreasing order. The labeling gives n = 1 + Σ_i(a_i − 1) = s − k + 1.",
+      "dependencies": "Uses finite cardinalities and the endpoint-arm bijections.",
+      "hypotheses": "Both graphs share n and k and every tuple entry is at least 2. The cardinality of the arm labelings forces equal tuple sums.",
+      "nonvacuity": "Two distinct length-four tuples of sum 17 yield n = 14.",
+      "quantifiers": "Quantifies over all n and k and every pair of length-k tuples and graphs on Fin n.",
+      "scope_and_credit": "Oboudi v1 §6, p. 13. The center realizes the maximum degree when k ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical or independence-equivalent graphs are comparable in both directions.",
+      "clause": "weak-totality",
+      "conclusion": "The disjunction is the totality requirement on the independence-polynomial order.",
+      "definitions": "Weak comparability allows either of the two comparisons defined by §3.",
+      "dependencies": "The target uses Mathlib only. The complete disproof specializes the target to the fixed upstream claim.",
+      "hypotheses": "Both trees satisfy the fixed-family tuple and endpoint hypotheses. The guess also covers pairs with crossing prefix sums.",
+      "nonvacuity": "The checked fourteen-vertex pair fails both directions at −2/9 and −1/5, respectively, inside the relevant intervals.",
+      "quantifiers": "Every eligible pair in every fixed family must satisfy the disjunction.",
+      "scope_and_credit": "Oboudi v1 §6, immediately before Conjecture 3. Theorem 14 gives comparability under majorization. TrureTuring PR #41234 gives the disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b5ece5a4f2e3ed2b2295cfcdb847de2f231615009e63008e015916f58b3a7f1",
+  "repository": "lean4human/L4H-20261208-223649-A3B7-OboudiStarlikeTreeTotality",
+  "reviewer_operation": "site-review-2qd2N9TEgnkIv0V8ClPBe1sH6NsbW5l1nkMtvWGYpss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese frozen text and the Lean target were checked against arXiv:1303.3222v1 §§2–4 and 6. The target covers all endpoint-arm trees in each original fixed family by a single vertex labeling per tree. The independent-set count, greatest real roots, closed comparison intervals and direction of the two weak inequalities agree with the source. The disjunction captures the whole unnumbered guess. The comparison theorem under majorization and the strict lexicographic conjecture have distinct conclusions.",
+  "source_digest": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884",
+  "target_id": "proposition"
+}
