@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-223649-A3B7-OboudiStarlikeTreeTotality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $I(G,x)=\\sum_{r\\ge 0}s_r(G)x^r$, where $s_r(G)$ is the number of independent vertex sets of size $r$. Write $\\xi(G)$ for the greatest real root of $I(G,x)$. Oboudi writes $G\\succeq H$ when $I(G,x)\\le I(H,x)$ for every $x\\in[\\xi(G),0]$.\n\nLet $T(a_1,\\ldots,a_k)$ be the tree obtained by joining a common center to one endpoint of each of $k$ disjoint paths on $a_1-1,\\ldots,a_k-1$ vertices, respectively. Fix $k$ and a tuple sum $s$. Is every pair $G=T(a_1,\\ldots,a_k)$ and $H=T(b_1,\\ldots,b_k)$ in this family comparable, that is, does $G\\succeq H$ or $H\\succeq G$ always hold?",
+          "title": "Oboudi’s totality conjecture for starlike trees of fixed order and degree",
+          "value": "The question asks whether comparing the independence polynomials over their greatest-root intervals gives comparability throughout each family. It includes pairs of arm tuples whose prefix sums cross, beyond the majorization cases of Theorem 14."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，记 $I(G,x)=\\sum_{r\\ge 0}s_r(G)x^r$，其中 $s_r(G)$ 为大小为 $r$ 的独立顶点集个数。记 $\\xi(G)$ 为 $I(G,x)$ 的最大实根。若对每个 $x\\in[\\xi(G),0]$ 都有 $I(G,x)\\le I(H,x)$，则 Oboudi 记作 $G\\succeq H$。\n\n将同一个中心顶点分别连到 $k$ 条互不相交的路径各自的一个端点，所得树记作 $T(a_1,\\ldots,a_k)$，其中这些路径的顶点数依次为 $a_1-1,\\ldots,a_k-1$。固定 $k$ 和元组总和 $s$。这个族中任意两棵树 $G=T(a_1,\\ldots,a_k)$ 和 $H=T(b_1,\\ldots,b_k)$ 是否都可比，即总有 $G\\succeq H$ 或 $H\\succeq G$？",
+          "title": "Oboudi 的固定阶数与中心度数星形树全序猜想",
+          "value": "本题询问在最大实根所确定的区间内比较独立多项式，是否能使同一树族中的任意两棵树可比。问题涵盖前缀和交叉的分支元组，超出定理 14 处理的主序情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "arXiv:1303.3222v1, §6, printed p. 13, unnumbered totality conjecture immediately before Conjecture 3.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi posed the fixed-family totality guess in v1 and proved comparability for majorization-comparable tuples in Theorem 14. TrureTuring's PR #41234 gave a written and Lean-checked refutation using two fourteen-vertex, degree-four starlike trees.",
+        "revision": "d37cb595b84b6e60beb90e4910b9a09db173c22e",
+        "sha256": "5ab155d9dd5319da081f9aacda2b752b59c0513bc13a409c5772e295bcdf3884"
+      },
+      "state": "preparing",
+      "target_digest": "16631e8e8e1a62d5d5472c9a6e909c4d398c7ca574aa4d08279903b0b22cacaa"
+    }
+  }
 }
